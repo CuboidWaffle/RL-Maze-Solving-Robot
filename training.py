@@ -5,6 +5,7 @@ import math
 
 import os
 import glob
+import multiprocessing as mp
 
 from sim_lib import sim, robot, maze
 
@@ -25,19 +26,19 @@ seed = 12345
 steps_per_min_steps = 2
 tile_size = 0.3
 
-wall_buffer = 0.12
+wall_buffer = 0.1
 
-progress_reward_multiplier = 1
-collision_penalty = 0.75
-collision_prevention_reward = 0.5
+progress_reward_multiplier = 2
+collision_penalty = 3
+collision_prevention_reward = 2
 
-history_size = 10
+history_size = 20
 input_neuron = 3 + history_size * 6
 
-hidden_layers = 3
-hidden_neurons = 64
+hidden_layers = 2
+hidden_neurons = 96
 
-checkpoint_folder = "test" 
+checkpoint_folder = "test_96-96_20-steps" 
 
 def get_action(inputs):
 
