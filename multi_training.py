@@ -19,7 +19,7 @@ maze_dimentions = [5, 5]
 start_tile = [0, 0]
 end_tile = [4, 4]
 
-start_rand_pos_offset = 0.05
+start_rand_pos_offset = 0.03
 start_rand_rot_offset = 360
 
 seed = 12345
