@@ -26,7 +26,7 @@ max_wheel_vel = 120
 # max torque of motor in (Nm)
 wheel_force = 0.0785
 # arbituarry value to account for slip while moving
-move_slip = 1.3
+move_slip = 1.4
 # arbituarry value to account for slip while turning
 turn_slip = 1
 # omni wheel circumfrence in mm

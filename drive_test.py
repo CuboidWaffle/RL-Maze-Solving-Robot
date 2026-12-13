@@ -5,7 +5,7 @@ from sim_lib import sim, robot
 
 instance_id = sim.setup(gui=True)
 
-time.sleep(1)
+time.sleep(0.5)
 
 robot_id = robot.setup(
     instance_id=instance_id,
@@ -13,7 +13,7 @@ robot_id = robot.setup(
     start_rot=0
 )
 
-time.sleep(1)
+time.sleep(0.1)
 
 robot.instruct(
     instance_id=instance_id,
@@ -22,7 +22,7 @@ robot.instruct(
     rot=1
 )
 
-time.sleep(1)
+time.sleep(0.1)
     
 robot.instruct(
     instance_id=instance_id,
@@ -33,11 +33,11 @@ robot.instruct(
 
 while True:
 
-    time.sleep(5)
+    time.sleep(2)
 
     robot.instruct(
         instance_id=instance_id,
         robot_id=robot_id,
-        dir=[0, 0],
+        dir=[0, 1],
         rot=360
     )
