@@ -74,8 +74,8 @@ class maze:
                 for wall in tile.links():
                     g.add_edge(tile, wall)
 
-        start = maze[start_tile[0], maze.rows - (1+start_tile[1])]
-        end = maze[end_tile[0], maze.rows - (1+end_tile[1])]
+        start = maze[maze.rows - (1+start_tile[1]), start_tile[0]]
+        end = maze[maze.rows - (1+end_tile[1]), end_tile[0]]
 
         tiles = nx.shortest_path(g, start, end)
 
@@ -96,7 +96,7 @@ class maze:
     @staticmethod
     def get_walls(*, maze, row, collum):
 
-        tile = maze[row, collum]
+        tile = maze[maze.rows - (1+row), collum]
 
         links = tile.links()
         walls = {

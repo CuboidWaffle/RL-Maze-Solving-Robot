@@ -19,14 +19,14 @@ maze_dimentions = [5, 5]
 start_tile = [0, 0]
 end_tile = [4, 4]
 
-start_rand_pos_offset = 0.03
+start_rand_pos_offset = 0.02
 start_rand_rot_offset = 360
 
 seed = 12345
-steps_per_min_steps = 2
+steps_per_min_steps = 2.5
 tile_size = 0.3
 
-wall_buffer = 0.11
+wall_buffer = 0.12
 
 progress_reward_multiplier = 2
 collision_penalty = 3
