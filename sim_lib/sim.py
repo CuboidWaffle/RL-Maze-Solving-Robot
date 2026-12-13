@@ -1,7 +1,3 @@
-from scipy.spatial.transform import Rotation as r
-import math
-import time
-
 import pybullet as pb
 import pybullet_data
 

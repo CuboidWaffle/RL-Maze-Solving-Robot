@@ -22,7 +22,7 @@ start_rand_pos_offset = 0.02
 start_rand_rot_offset = 360
 
 seed = 12345
-steps_per_min_steps = 1.5
+steps_per_min_steps = 2
 tile_size = 0.3
 
 wall_buffer = 0.12
@@ -37,7 +37,7 @@ input_neuron = 3 + history_size * 6
 hidden_layers = 3
 hidden_neurons = 64
 
-model_folder = "test" 
+checkpoint_folder = "test" 
 
 def get_action(inputs):
 
@@ -135,8 +135,8 @@ layers.append(nn.Linear(hidden_neurons, 3))
 network = nn.Sequential(*layers)
 optimizer = optim.Adam(network.parameters(), lr=1e-3)
 
-os.makedirs(model_folder, exist_ok=True)
-start_episode = load_latest(model_folder)
+os.makedirs(checkpoint_folder, exist_ok=True)
+start_episode = load_latest(checkpoint_folder)
 
 for episode in range(start_episode, start_episode + 10):
 
@@ -212,5 +212,5 @@ for episode in range(start_episode, start_episode + 10):
         "episode": episode,
         "network": network.state_dict(),
         "optimizer": optimizer.state_dict(),
-    }, f"{model_folder}/{episode:04d}.pt")
+    }, f"{checkpoint_folder}/{episode:04d}.pt")
 

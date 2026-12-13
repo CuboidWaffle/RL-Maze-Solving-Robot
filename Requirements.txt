@@ -1,0 +1,5 @@
+# Python 3.14
+networkx==3.7
+pybullet==3.2.7
+the-maze-py==0.3.0
+torch==2.15.0

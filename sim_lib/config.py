@@ -14,7 +14,7 @@ camera_dist = 1.5
 
 # --- robot ---
 # default location of robot urdf file
-default_robot_file = "robot/urdf/robot.urdf"
+default_robot_file = "model_folder/robot/urdf/robot.urdf"
 # wheel_angle (in degrees)$
 wheel_angle = [210, 330, 90]
 # omni wheel radius (in mm)

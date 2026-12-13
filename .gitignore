@@ -1,0 +1,10 @@
+__pycache__/
+
+.venv/
+venv/
+
+test/
+
+.vscode/
+
+esp32_code/
