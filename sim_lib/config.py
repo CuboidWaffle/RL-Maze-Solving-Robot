@@ -18,15 +18,15 @@ default_robot_file = "model_folder/robot/urdf/robot.urdf"
 # wheel_angle (in degrees)$
 wheel_angle = [210, 330, 90]
 # omni wheel radius (in mm)
-wheel_rad = 30.9
+wheel_rad = 18.5
 # distance from robot center to wheel contact surface midpoint in mm
-wheel_dist = 115
+wheel_dist = 114.5
 # max wheel rotation velocity in degrees/s
 max_wheel_vel = 120
 # max torque of motor in (Nm)
 wheel_force = 0.0785
 # arbituarry value to account for slip while moving
-move_slip = 1.4
+move_slip = 1.3
 # arbituarry value to account for slip while turning
 turn_slip = 1
 # omni wheel circumfrence in mm
@@ -53,23 +53,23 @@ robot_properties = {
                     "spinningFriction": 0.1,
                     "rollingFriction": 0.1,
                     "restitution": 0.2,
-                    "jointDamping": 0.0001
+                    "jointDamping": 0#.0001
                 },
                 "subwheel":{
                     "mass": 0.002,
                     "lateralFriction": 1,
-                    "spinningFriction": 0.0000,
-                    "rollingFriction": 0.0000,
+                    "spinningFriction": 0,
+                    "rollingFriction": 0,
                     "restitution": 0.2,
-                    "jointDamping": 0.0001
+                    "jointDamping": 0#.0001
                 }
             }
 # rotation of ultrasonic sensor in center of robot (in degrees)
 sensor_angle = [180, 300, 60]
 # horisontal offset of ultrasonic sensor from center of robot in (in m)
-sensor_distance_offset = 0.08
+sensor_distance_offset = 0.055
 # vertical offset of ultrasonic sensor from center of robot (in m)
-sensor_hight_offset = 0.01
+sensor_hight_offset = 0.0175
 # max ultrasonic sensor distance (in m)
 sensor_max_dist = 4
 

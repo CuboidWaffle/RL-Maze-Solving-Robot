@@ -23,7 +23,7 @@ start_rand_pos_offset = 0.03
 start_rand_rot_offset = 360
 
 seed = 12345
-steps_per_min_steps = 3
+steps_per_min_steps = 2.5
 tile_size = 0.3
 
 wall_buffer = 0.11
@@ -36,13 +36,13 @@ history_size = 20
 input_neuron = 3 + history_size * 6
 
 hidden_layers = 2
-hidden_neurons = 96
+hidden_neurons = 128
 
-checkpoint_folder = "test_96-96_20-steps"
+checkpoint_folder = "checkpoints/test_128-128_20-steps"
 
 num_workers = max(1, (os.cpu_count() or 2) - 1)
 episodes_per_update = num_workers
-num_updates = 10000
+num_updates = 100000
 show_gui = False
 
 def get_tile_from_pos(pos):

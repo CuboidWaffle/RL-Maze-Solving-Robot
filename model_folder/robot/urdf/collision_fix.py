@@ -1,5 +1,7 @@
 # this script is to fix the absent collision data when urdf files are exported from onshape by copying the display data and using it as the collision hitbox
 
+print("adding col")
+
 import xml.etree.ElementTree as et
 import copy
 
