@@ -99,6 +99,7 @@ def get_reward(step):
         r += collision_prevention_reward
     elif step["collision"]:
         r -= collision_penalty
+        print(r)
     return r
 
 def update_policy(steps):
@@ -120,7 +121,6 @@ def load_latest(folder):
     checkpoint = torch.load(files[-1])
     network.load_state_dict(checkpoint["network"])
     optimizer.load_state_dict(checkpoint["optimizer"])
-    print(f"resumed from {files[-1]}")
     return checkpoint["episode"] + 1
 
 layers = []
@@ -138,7 +138,7 @@ optimizer = optim.Adam(network.parameters(), lr=1e-3)
 os.makedirs(checkpoint_folder, exist_ok=True)
 start_episode = load_latest(checkpoint_folder)
 
-for episode in range(start_episode, start_episode + 10):
+for episode in range(start_episode, start_episode + 100):
 
     instance_id = sim.setup(gui=True)
 
@@ -162,8 +162,6 @@ for episode in range(start_episode, start_episode + 10):
     for step in range(max_steps):
         sensor_data = robot.sensors(instance_id=instance_id, robot_id=robot_id)
 
-        print(sensor_data + history[:(history_size * 6)])
-
         inputs = torch.tensor(sensor_data + history[:(history_size * 6)], dtype=torch.float32)
         action, probability = get_action(inputs)
 
@@ -186,7 +184,6 @@ for episode in range(start_episode, start_episode + 10):
         end_in_collision = get_collision([positions[-1]])
 
         history = action.detach().tolist() + sensor_data + history[:(history_size * 6)]
-        print(history)
 
         steps.append(
             {
@@ -201,8 +198,6 @@ for episode in range(start_episode, start_episode + 10):
 
             }
         )
-
-    print(steps)
 
     pb.disconnect(instance_id)
 
