@@ -1,4 +1,5 @@
-# this code is a striped down copy of the singlethreaded training code please refrence that for exlpanitory comments
+# this code is a striped down copy of the singlethreaded training program simply with the reward calculation and model feedback removed
+# for exlpanitory comments please refer to training.py
 import pybullet as pb
 import time
 import random
@@ -21,7 +22,7 @@ end_tile = [4, 4]
 start_rand_pos_offset = 0.02
 start_rand_rot_offset = 360
 
-seed = 123456
+seed = 12345
 steps_per_min_steps = 4
 tile_size = 0.3
 
@@ -33,7 +34,7 @@ input_neuron = 3 + history_size * 6
 hidden_layers = 2
 hidden_neurons = 128
 
-checkpoint_folder = "checkpoints/test_128-128_20-steps/0205" 
+checkpoint_folder = "checkpoints/test_128-128_20-steps_v2" 
 
 def get_action(inputs):
 
@@ -49,12 +50,6 @@ def get_action(inputs):
 
     return action, prob
 
-def get_tile_from_pos(pos):
-    x = math.floor(pos[0] / tile_size)
-    y = math.floor(pos[1] / tile_size)
-
-    return [x, y]
-
 def load_latest(folder):
     files = sorted(glob.glob(f"{folder}/*.pt"))
     if not files:
@@ -63,40 +58,6 @@ def load_latest(folder):
     network.load_state_dict(checkpoint["network"])
     optimizer.load_state_dict(checkpoint["optimizer"])
     return checkpoint["episode"] + 1
-
-def get_collision(positions):
-    for pos in positions:
-        
-        rel_pos = [pos[0]%tile_size, pos[1]%tile_size]
-        col_check = [
-            -1 if rel_pos[0] < wall_buffer else 1 if tile_size - rel_pos[0] < wall_buffer else 0,
-            -1 if rel_pos[1] < wall_buffer else 1 if tile_size - rel_pos[1] < wall_buffer else 0
-        ]
-        collision =  False
-        if 0 in col_check:
-            collum, row = get_tile_from_pos(pos)
-            walls = maze.get_walls(maze=maze_data, row=row, collum=collum)
-            match col_check:
-                case [1, 0]:
-                    if walls["up"]:
-                        collision = True
-                        break
-                case [-1, 0]:
-                    if walls["down"]:
-                        collision = True
-                        break
-                case [0, 1]:
-                    if walls["right"]:
-                        collision = True
-                        break
-                case [0, -1]:
-                    if walls["left"]:
-                        collision = True
-                        break
-        else:
-            collision = True
-            break
-    return collision
 
 layers = []
 
@@ -136,8 +97,8 @@ for step in range(max_steps):
     sensor_data = robot.sensors(instance_id=instance_id, robot_id=robot_id)
 
     inputs = torch.tensor(sensor_data + history[:(history_size * 6)], dtype=torch.float32)
-    action, probability = get_action(inputs)
-    action = torch.tanh(action)
+    raw_action, probability = get_action(inputs)
+    action = torch.tanh(raw_action)
 
     positions = robot.instruct(
         instance_id=instance_id,
@@ -145,35 +106,8 @@ for step in range(max_steps):
         dir=[action[0].item()*tile_size, action[1].item()*tile_size],
         rot=action[2].item()*180
     )
-    time.sleep(1)
-    
-    prev_tile = get_tile_from_pos(positions[0])
-    cur_tile = get_tile_from_pos(positions[-1])
-
-    prev_dist = len(maze.solve(maze=maze_data, start_tile=prev_tile, end_tile=end_tile))
-    cur_dist = len(maze.solve(maze=maze_data, start_tile=cur_tile, end_tile=end_tile))
-
-    progress = prev_dist - cur_dist
-
-    collision = get_collision(positions)
-    start_in_collision = get_collision([positions[0]])
-    end_in_collision = get_collision([positions[-1]])
 
     history = action.detach().tolist() + sensor_data + history[:(history_size * 6)]
-
-    steps.append(
-        {
-            "step": step,
-            "sensors": sensor_data,
-            "action": action.detach(),
-            "probability": probability,
-            "progress": progress,
-            "collision": collision,
-            "start_in_collision": start_in_collision,
-            "end_in_collision": end_in_collision
-
-        }
-    )
 
 pb.disconnect(instance_id)
 

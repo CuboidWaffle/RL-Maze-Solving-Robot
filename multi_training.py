@@ -160,9 +160,9 @@ def run_episode(job):
 
         inputs = sensor_data + history[:(history_size * 6)]
         with torch.no_grad():
-            action = get_distribution(network, torch.tensor(inputs, dtype=torch.float32)).sample()
+            raw_action = get_distribution(network, torch.tensor(inputs, dtype=torch.float32)).sample()
 
-        action = torch.tanh(action)
+        action = torch.tanh(raw_action)
 
         positions = robot.instruct(
             instance_id=instance_id,
@@ -187,7 +187,7 @@ def run_episode(job):
         steps.append(
             {
                 "inputs": inputs,
-                "action": action.tolist(),
+                "action": raw_action.tolist(),
                 "progress": progress,
                 "collision": collision,
                 "start_in_collision": start_in_collision,

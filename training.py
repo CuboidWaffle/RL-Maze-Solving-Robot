@@ -73,19 +73,19 @@ def get_collision(positions):
             walls = maze.get_walls(maze=maze_data, row=row, collum=collum)
             match col_check:
                 case [1, 0]:
-                    if walls["up"]:
-                        collision = True
-                        break
-                case [-1, 0]:
-                    if walls["down"]:
-                        collision = True
-                        break
-                case [0, 1]:
                     if walls["right"]:
                         collision = True
                         break
-                case [0, -1]:
+                case [-1, 0]:
                     if walls["left"]:
+                        collision = True
+                        break
+                case [0, 1]:
+                    if walls["up"]:
+                        collision = True
+                        break
+                case [0, -1]:
+                    if walls["down"]:
                         collision = True
                         break
         else:
@@ -163,9 +163,9 @@ for episode in range(start_episode, start_episode + 100):
         sensor_data = robot.sensors(instance_id=instance_id, robot_id=robot_id)
 
         inputs = torch.tensor(sensor_data + history[:(history_size * 6)], dtype=torch.float32)
-        action, probability = get_action(inputs)
+        raw_action, probability = get_action(inputs)
 
-        action = torch.tanh(action)
+        action = torch.tanh(raw_action)
 
         print(action)
 
@@ -194,7 +194,7 @@ for episode in range(start_episode, start_episode + 100):
             {
                 "step": step,
                 "sensors": sensor_data,
-                "action": action.detach(),
+                "action": raw_action.to_list(),
                 "probability": probability,
                 "progress": progress,
                 "collision": collision,
