@@ -1,7 +1,6 @@
 # --- imports ---
 
 # import basic libraries
-import time
 import random
 import math
 

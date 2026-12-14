@@ -2,7 +2,6 @@ import math
 
 # defines configs used in sim lib
 
-
 # --- sim ---
 # sim gravity in m/s^2
 gravity = [0, 0, -9.81]
@@ -42,12 +41,12 @@ default_angle_buffer = math.radians(1)
 default_vel_buffer = 0.001
 # overrides of default properties of the robot urdf file
 robot_properties = {
-                "frame":{
+                "frame":{ # frame of robot
                     "mass": 0.01,
                     "lateralFriction": 0.6,
                     "restitution": 0.4
                 },
-                "wheel":{
+                "wheel":{ # 3 wheels
                     "mass": 0.008,
                     "lateralFriction": 0.4,
                     "spinningFriction": 0.1,
@@ -55,13 +54,13 @@ robot_properties = {
                     "restitution": 0.2,
                     "jointDamping": 0#.0001
                 },
-                "subwheel":{
+                "subwheel":{ # 8x3 wheels on the wheels
                     "mass": 0.002,
                     "lateralFriction": 1,
                     "spinningFriction": 0,
                     "rollingFriction": 0,
                     "restitution": 0.2,
-                    "jointDamping": 0#.0001
+                    "jointDamping": 0
                 }
             }
 # rotation of ultrasonic sensor in center of robot (in degrees)
@@ -85,7 +84,7 @@ wall_height = 0.1
 default_seed = 0
 # default tile row and collum count
 default_maze_dimentions = [5, 5]
-
+# default tile the robot spawns on
 default_start_tile = [0,0]
-
+# default tile the robot tries to reach
 default_end_tile = [default_maze_dimentions[0]-1,default_maze_dimentions[1]-1]
