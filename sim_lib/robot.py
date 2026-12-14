@@ -151,7 +151,7 @@ class robot:
 
     motors = {}
 
-    # defines function for setting up robot
+    # define function for setting up robot
     @staticmethod
     def setup(*, instance_id, start_tile=default_start_tile, start_offset=[0,0,0], start_rot=0, file=default_robot_file):
         # import robot and adjust properties
@@ -166,15 +166,14 @@ class robot:
             useFixedBase=False,
             physicsClientId=instance_id
             )
+        # change default properties of robot urdf file
         change_link_properties(object_id=robot_id, changes=robot_properties, instance_id=instance_id)
 
         # find the index of each motor
-
         robot.motors[robot_id] = {
             "id": [None, None, None],
             "target_pos": [0, 0, 0]
         }
-
         for i in range(pb.getNumJoints(robot_id, physicsClientId=instance_id)):
             motor_name = pb.getJointInfo(robot_id, i, physicsClientId=instance_id)[12].decode("utf-8")
             i = pb.getJointInfo(robot_id, i, physicsClientId=instance_id)[0]
@@ -186,8 +185,10 @@ class robot:
                 case "wheel/3":
                     robot.motors[robot_id]["id"][2] = i
 
+        # return robot id
         return robot_id
 
+    # define function for setting up robot
     @staticmethod
     def instruct(*, instance_id, robot_id, dir=[0,0], rot=0):
 
