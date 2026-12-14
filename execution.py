@@ -22,7 +22,7 @@ start_rand_pos_offset = 0.02
 start_rand_rot_offset = 360
 
 seed = 12345
-steps_per_min_steps = 2
+steps_per_min_steps = 4
 tile_size = 0.3
 
 wall_buffer = 0.12
@@ -33,7 +33,7 @@ input_neuron = 3 + history_size * 6
 hidden_layers = 2
 hidden_neurons = 128
 
-checkpoint_folder = "checkpoints/test_128-128_20-steps/0238" 
+checkpoint_folder = "checkpoints/test_128-128_20-steps" 
 
 def get_action(inputs):
 
@@ -141,8 +141,10 @@ for step in range(max_steps):
     positions = robot.instruct(
         instance_id=instance_id,
         robot_id=robot_id,
-        dir=[(action[0].item()-0.5)*2*tile_size, (action[1].item()-0.5)*2*tile_size],
-        rot=(action[2].item()-0.5)*2*180)
+        dir=[action[0].item()*tile_size, action[1].item()*tile_size],
+        rot=action[2].item()*180
+    )
+    time.sleep(1)
     
     prev_tile = get_tile_from_pos(positions[0])
     cur_tile = get_tile_from_pos(positions[-1])
