@@ -23,7 +23,7 @@ start_rand_pos_offset = 0.02
 start_rand_rot_offset = 360
 
 seed = 12345
-steps_per_min_steps = 2
+steps_per_min_steps = 10
 tile_size = 0.3
 
 wall_buffer = 0.11
