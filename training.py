@@ -37,7 +37,7 @@ input_neuron = 3 + history_size * 6
 hidden_layers = 2
 hidden_neurons = 128
 
-checkpoint_folder = "checkpoints/test_128-128_20-steps" 
+checkpoint_folder = "checkpoints/test_128-128_20-steps_rotation-fix" 
 
 def get_action(inputs):
 
@@ -165,11 +165,13 @@ for episode in range(start_episode, start_episode + 100):
         inputs = torch.tensor(sensor_data + history[:(history_size * 6)], dtype=torch.float32)
         action, probability = get_action(inputs)
 
+        print(action)
+
         positions = robot.instruct(
             instance_id=instance_id,
             robot_id=robot_id,
-            dir=[action[0].item()*tile_size, action[1].item()*tile_size],
-            rot=action[2].item()*180)
+            dir=[(action[0].item()-0.5)*2*tile_size, (action[1].item()-0.5)*2*tile_size],
+            rot=(action[2].item()-0.5)*2*180)
         
         prev_tile = get_tile_from_pos(positions[0])
         cur_tile = get_tile_from_pos(positions[-1])

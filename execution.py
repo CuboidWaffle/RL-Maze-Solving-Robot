@@ -141,8 +141,8 @@ for step in range(max_steps):
     positions = robot.instruct(
         instance_id=instance_id,
         robot_id=robot_id,
-        dir=[action[0].item()*tile_size, action[1].item()*tile_size],
-        rot=action[2].item()*180)
+        dir=[(action[0].item()-0.5)*2*tile_size, (action[1].item()-0.5)*2*tile_size],
+        rot=(action[2].item()-0.5)*2*180)
     
     prev_tile = get_tile_from_pos(positions[0])
     cur_tile = get_tile_from_pos(positions[-1])
