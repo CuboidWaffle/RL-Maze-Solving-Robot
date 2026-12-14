@@ -194,7 +194,7 @@ for episode in range(start_episode, start_episode + 100):
             {
                 "step": step,
                 "sensors": sensor_data,
-                "action": raw_action.to_list(),
+                "action": raw_action.tolist(),
                 "probability": probability,
                 "progress": progress,
                 "collision": collision,
