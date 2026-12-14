@@ -28,9 +28,9 @@ tile_size = 0.3
 
 wall_buffer = 0.11
 
-progress_reward_multiplier = 1
+progress_reward_multiplier = 2
 collision_penalty = 0.5
-collision_prevention_reward = 0.5
+collision_prevention_reward = 0.25
 
 history_size = 20
 input_neuron = 3 + history_size * 6
