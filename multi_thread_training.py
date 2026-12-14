@@ -40,7 +40,7 @@ hidden_neurons = 128
 
 checkpoint_folder = "checkpoints/test_128-128_20-steps_v2"
 
-num_workers = max(1, (os.cpu_count() or 2) - 7)
+num_workers = max(1, (os.cpu_count() or 2) - 1)
 episodes_per_update = num_workers
 num_updates = 100000
 show_gui = False
