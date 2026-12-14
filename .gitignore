@@ -6,3 +6,5 @@ venv/
 .vscode/
 
 esp32_code/
+
+auto_commit.py

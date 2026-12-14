@@ -28,7 +28,7 @@ tile_size = 0.3
 
 wall_buffer = 0.12
 
-progress_reward_multiplier = 1.25
+progress_reward_multiplier = 2
 collision_penalty = 1.75
 collision_prevention_reward = 0.25
 
