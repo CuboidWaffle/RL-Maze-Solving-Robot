@@ -22,7 +22,7 @@ end_tile = [4, 4]
 start_rand_pos_offset = 0.02
 start_rand_rot_offset = 360
 
-seed = 12345
+seed = None
 steps_per_min_steps = 10
 tile_size = 0.3
 
@@ -38,7 +38,7 @@ input_neuron = 3 + history_size * 6
 hidden_layers = 2
 hidden_neurons = 128
 
-checkpoint_folder = "checkpoints/test_128-128_20-steps_v2"
+checkpoint_folder = "test_rand-seed_128-128_10per20-step"
 
 num_workers = max(1, (os.cpu_count() or 2) - 1)
 episodes_per_update = num_workers
