@@ -1,4 +1,4 @@
-# this code is a striped down copy of the singlethreaded training program simply with the reward calculation and model feedback removed
+# this code is a striped down copy of the single threaded training program simply with the reward calculation and model feedback removed
 # for exlpanitory comments please refer to training.py
 import pybullet as pb
 import time
@@ -36,19 +36,7 @@ hidden_neurons = 128
 
 checkpoint_folder = "checkpoints/test_128-128_20-steps_v2" 
 
-def get_action(inputs):
 
-    mean = network(inputs)
-
-    std = torch.ones_like(mean) * 0.5
-
-    distribution = Normal(mean, std)
-
-    action = distribution.sample()
-
-    prob = distribution.log_prob(action).sum()
-
-    return action, prob
 
 def load_latest(folder):
     files = sorted(glob.glob(f"{folder}/*.pt"))
@@ -58,6 +46,14 @@ def load_latest(folder):
     network.load_state_dict(checkpoint["network"])
     optimizer.load_state_dict(checkpoint["optimizer"])
     return checkpoint["episode"] + 1
+
+def get_action(inputs):
+    mean = network(inputs)
+    std = torch.ones_like(mean) * 0.5
+    distribution = Normal(mean, std)
+    action = distribution.sample()
+    prob = distribution.log_prob(action).sum()
+    return action, prob
 
 layers = []
 
