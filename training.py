@@ -5,7 +5,6 @@ import math
 
 import os
 import glob
-import multiprocessing as mp
 
 from sim_lib import sim, robot, maze
 

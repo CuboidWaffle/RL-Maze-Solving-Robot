@@ -23,14 +23,14 @@ start_rand_pos_offset = 0.02
 start_rand_rot_offset = 360
 
 seed = 12345
-steps_per_min_steps = 2.5
+steps_per_min_steps = 1
 tile_size = 0.3
 
 wall_buffer = 0.12
 
-progress_reward_multiplier = 2
-collision_penalty = 3
-collision_prevention_reward = 2
+progress_reward_multiplier = 1.25
+collision_penalty = 1.75
+collision_prevention_reward = 0.25
 
 history_size = 20
 input_neuron = 3 + history_size * 6
@@ -40,9 +40,9 @@ hidden_neurons = 128
 
 checkpoint_folder = "checkpoints/test_128-128_20-steps"
 
-num_workers = max(1, (os.cpu_count() or 2) - 1)
+num_workers = max(1, (os.cpu_count() or 2) - 4)
 episodes_per_update = num_workers
-num_updates = 100000
+num_updates = 10000
 show_gui = False
 
 def get_tile_from_pos(pos):
@@ -198,7 +198,7 @@ def run_episode(job):
 
 def main():
     network = build_network()
-    optimizer = optim.Adam(network.parameters(), lr=1e-3)
+    optimizer = optim.Adam(network.parameters(), lr=3e-3)
 
     os.makedirs(checkpoint_folder, exist_ok=True)
     start = load_latest(network, optimizer, checkpoint_folder)
