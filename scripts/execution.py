@@ -1,4 +1,4 @@
-# this code is a striped down copy of the single threaded training program simply with the reward calculation and model feedback removed
+# This code is a striped down copy of the single threaded training program simply with the reward calculation and model feedback removed.
 # for exlpanitory comments please refer to training.py
 import pybullet as pb
 import time
