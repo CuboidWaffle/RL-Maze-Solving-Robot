@@ -22,8 +22,8 @@ end_tile = [4, 4]
 start_rand_pos_offset = 0.02
 start_rand_rot_offset = 360
 
-seed = None
-steps_per_min_steps = 10
+seed = 12345
+steps_per_min_steps = 5
 tile_size = 0.3
 
 wall_buffer = 0.11
@@ -115,7 +115,6 @@ def update_policy(network, optimizer, steps):
     optimizer.zero_grad()
     loss.backward()
     optimizer.step()
-    return rewards.mean().item()
 
 def load_latest(network, optimizer, folder):
     files = sorted(glob.glob(f"{folder}/*.pt"), key=lambda f: int(os.path.splitext(os.path.basename(f))[0]))
@@ -145,7 +144,7 @@ def run_episode(job):
         start_tile=[0,0]
     )
 
-    maze_data = maze.setup(instance_id=instance_id, seed=seed, rows=maze_dimentions[1], collums=maze_dimentions[0])
+    maze_data = maze.setup(instance_id=instance_id, seed=None, rows=maze_dimentions[1], collums=maze_dimentions[0])
     maze_sol = maze.solve(maze=maze_data, start_tile=start_tile, end_tile=end_tile)
 
     min_sol_steps = sum(c != n for c, n in zip(maze_sol, maze_sol[1:])) +1
@@ -208,7 +207,6 @@ def main():
 
     with mp.get_context("spawn").Pool(num_workers) as pool:
         for update in range(start, start + num_updates):
-            began = time.time()
             weights = network.state_dict()
             jobs = [
                 (weights, seed + update * episodes_per_update + i, show_gui and i == 0)
@@ -216,8 +214,7 @@ def main():
             ]
             steps = [step for episode in pool.map(run_episode, jobs) for step in episode]
 
-            mean_reward = update_policy(network, optimizer, steps)
-            print(f"update {update}: {len(steps)} steps, mean reward {mean_reward:.3f}, {time.time() - began:.1f}s")
+            update_policy(network, optimizer, steps)
 
             torch.save({
                 "episode": update,
