@@ -1,3 +1,4 @@
+# this code is a striped down copy of the singlethreaded training code please refrence that for exlpanitory comments
 import pybullet as pb
 import time
 import random
@@ -13,7 +14,6 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.distributions import Normal
 
-
 maze_dimentions = [5, 5]
 start_tile = [0, 0]
 end_tile = [4, 4]
@@ -21,7 +21,7 @@ end_tile = [4, 4]
 start_rand_pos_offset = 0.02
 start_rand_rot_offset = 360
 
-seed = 12345
+seed = 123456
 steps_per_min_steps = 4
 tile_size = 0.3
 
@@ -33,7 +33,7 @@ input_neuron = 3 + history_size * 6
 hidden_layers = 2
 hidden_neurons = 128
 
-checkpoint_folder = "checkpoints/test_128-128_20-steps" 
+checkpoint_folder = "checkpoints/test_128-128_20-steps/0205" 
 
 def get_action(inputs):
 
@@ -137,6 +137,7 @@ for step in range(max_steps):
 
     inputs = torch.tensor(sensor_data + history[:(history_size * 6)], dtype=torch.float32)
     action, probability = get_action(inputs)
+    action = torch.tanh(action)
 
     positions = robot.instruct(
         instance_id=instance_id,

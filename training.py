@@ -22,14 +22,14 @@ start_rand_pos_offset = 0.02
 start_rand_rot_offset = 360
 
 seed = 12345
-steps_per_min_steps = 2.5
+steps_per_min_steps = 2
 tile_size = 0.3
 
 wall_buffer = 0.12
 
-progress_reward_multiplier = 2
-collision_penalty = 3
-collision_prevention_reward = 2
+progress_reward_multiplier = 1.5
+collision_penalty = 0.25
+collision_prevention_reward = 0.5
 
 history_size = 20
 input_neuron = 3 + history_size * 6
@@ -37,7 +37,7 @@ input_neuron = 3 + history_size * 6
 hidden_layers = 2
 hidden_neurons = 128
 
-checkpoint_folder = "checkpoints/test_128-128_20-steps" 
+checkpoint_folder = "checkpoints/test_128-128_20-steps_v2" 
 
 def get_action(inputs):
 
@@ -133,14 +133,14 @@ for _ in range(hidden_layers - 1):
 layers.append(nn.Linear(hidden_neurons, 3))
 
 network = nn.Sequential(*layers)
-optimizer = optim.Adam(network.parameters(), lr=1e-3)
+optimizer = optim.Adam(network.parameters(), lr=2e-3)
 
 os.makedirs(checkpoint_folder, exist_ok=True)
 start_episode = load_latest(checkpoint_folder)
 
 for episode in range(start_episode, start_episode + 100):
 
-    instance_id = sim.setup(gui=True)
+    instance_id = sim.setup(gui=False)
 
     robot_id = robot.setup(
         instance_id=instance_id,
@@ -164,6 +164,8 @@ for episode in range(start_episode, start_episode + 100):
 
         inputs = torch.tensor(sensor_data + history[:(history_size * 6)], dtype=torch.float32)
         action, probability = get_action(inputs)
+
+        action = torch.tanh(action)
 
         print(action)
 

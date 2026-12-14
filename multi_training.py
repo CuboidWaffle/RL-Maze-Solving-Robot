@@ -162,6 +162,8 @@ def run_episode(job):
         with torch.no_grad():
             action = get_distribution(network, torch.tensor(inputs, dtype=torch.float32)).sample()
 
+        action = torch.tanh(action)
+
         positions = robot.instruct(
             instance_id=instance_id,
             robot_id=robot_id,
