@@ -235,9 +235,12 @@ for episode in range(start_episode, start_episode + episodes):
 
         # determine if robot collided with wall while executing instruction
         collision = get_collision(positions)
+        # determine if robot was touching wall before instruction
         start_in_collision = get_collision([positions[0]])
+        # determine if robot was touching wall before instruction
         end_in_collision = get_collision([positions[-1]])
 
+        # store inputs and outputs
         history = action.detach().tolist() + sensor_data + history[:(history_size * 6)]
 
         steps.append(
@@ -253,10 +256,13 @@ for episode in range(start_episode, start_episode + episodes):
             }
         )
 
+    # shut down physics instance
     pb.disconnect(instance_id)
 
+    # update network
     update_policy(steps)
 
+    # save network perameters to folder
     torch.save({
         "episode": episode,
         "network": network.state_dict(),
