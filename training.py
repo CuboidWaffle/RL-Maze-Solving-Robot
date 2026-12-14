@@ -37,7 +37,7 @@ input_neuron = 3 + history_size * 6
 hidden_layers = 2
 hidden_neurons = 128
 
-checkpoint_folder = "checkpoints/test_128-128_20-steps_rotation-fix" 
+checkpoint_folder = "checkpoints/test_128-128_20-steps" 
 
 def get_action(inputs):
 

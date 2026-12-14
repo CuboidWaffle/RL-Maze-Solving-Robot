@@ -23,14 +23,14 @@ start_rand_pos_offset = 0.02
 start_rand_rot_offset = 360
 
 seed = 12345
-steps_per_min_steps = 3
+steps_per_min_steps = 2
 tile_size = 0.3
 
 wall_buffer = 0.11
 
-progress_reward_multiplier = 2
-collision_penalty = 0.5
-collision_prevention_reward = 1.5
+progress_reward_multiplier = 1.5
+collision_penalty = 0.25
+collision_prevention_reward = 0.5
 
 history_size = 20
 input_neuron = 3 + history_size * 6
@@ -38,9 +38,9 @@ input_neuron = 3 + history_size * 6
 hidden_layers = 2
 hidden_neurons = 128
 
-checkpoint_folder = "checkpoints/test_128-128_20-steps_rotation-fix"
+checkpoint_folder = "checkpoints/test_128-128_20-steps"
 
-num_workers = max(1, (os.cpu_count() or 2) - 1)
+num_workers = max(1, (os.cpu_count() or 2) - 7)
 episodes_per_update = num_workers
 num_updates = 100000
 show_gui = False
@@ -165,8 +165,8 @@ def run_episode(job):
         positions = robot.instruct(
             instance_id=instance_id,
             robot_id=robot_id,
-            dir=[action[0].item*tile_size, action[1].item()*tile_size],
-            rot=action[2].item*180
+            dir=[action[0].item()*tile_size, action[1].item()*tile_size],
+            rot=action[2].item()*180
         )
         
         prev_tile = get_tile_from_pos(positions[0])

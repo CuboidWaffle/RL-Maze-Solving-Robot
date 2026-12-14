@@ -1,1 +1,1 @@
-increased steps per episode
+ignoring walls
