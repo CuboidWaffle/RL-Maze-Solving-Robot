@@ -46,12 +46,13 @@ tile_size = 0.3
 
 # offset from wall that will count as a collision (in m)
 wall_buffer = 0.12
+
 # reward for each tile traveled closer to end tile each step (also a penalty if progress is negative)
-progress_reward_multiplier = 1.5
+progress_reward_multiplier = 2
 # penalty for collision with wall during step
-collision_penalty = 0.25
+collision_penalty = 0.5
 # reward for no longer touching wall at end of step
-collision_prevention_reward = 0.5
+collision_prevention_reward = 0.25
 
 # amount of previous inputs and outputs fed into network
 history_size = 20

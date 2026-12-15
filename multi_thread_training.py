@@ -1,48 +1,75 @@
-import pybullet as pb
-import time
+# --- imports ---
+
+# import basic libraries
 import random
 import math
 
+# import libraries for file management
 import os
 import glob
+
+# import libraries for multithreading
 import multiprocessing as mp
 
+# import physics library
+import pybullet as pb
+
+# import library for simulating robot
 from sim_lib import sim, robot, maze
 
+# import neuralnetwork library
 import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.distributions import Normal
 
 
+# --- constants ---
+
+# size of randomly generated maze in tiles
 maze_dimentions = [5, 5]
+
+# (index starts at 0)
+# tile the robot spawns on
 start_tile = [0, 0]
+# the tile the robot is graded on based on proximity 
 end_tile = [4, 4]
 
+# max possible random translation offset from start when spawning (in m)
 start_rand_pos_offset = 0.02
+# max possible random rotation offset from start when spawning (in degrees)
 start_rand_rot_offset = 360
 
+# seed used for maze generation
 seed = 12345
+# amount of times the network can provide the robot an instruction per neccessary step to complete the maze
 steps_per_min_steps = 5
+# dimentions of tile (in m)
 tile_size = 0.3
 
+# offset from wall that will count as a collision (in m)
 wall_buffer = 0.11
 
+# reward for each tile traveled closer to end tile each step (also a penalty if progress is negative)
 progress_reward_multiplier = 2
+# penalty for collision with wall during step
 collision_penalty = 0.5
+# reward for no longer touching wall at end of step
 collision_prevention_reward = 0.25
 
+# amount of previous inputs and outputs fed into network
 history_size = 20
+# amount of input neurons in network
 input_neuron = 3 + history_size * 6
-
+# amount hidden layers of neurons in network
 hidden_layers = 2
+# amount of neurons in each hidden layer
 hidden_neurons = 128
 
-checkpoint_folder = "checkpoints/test_rand-seed_128-128_10per20-step"
+checkpoint_folder = "checkpoints/prod_rand-seed_128-128_10per20-step"
 
-num_workers = max(1, (os.cpu_count() or 2) - 1)
-episodes_per_update = num_workers
-num_updates = 100000
+threads = max(1, (os.cpu_count() or 2) - 1)
+episode_groups = 100000
 show_gui = False
 
 def get_tile_from_pos(pos):
@@ -110,7 +137,7 @@ def update_policy(network, optimizer, steps):
     rewards = torch.tensor([get_reward(s) for s in steps], dtype=torch.float32)
 
     probs = get_distribution(network, inputs).log_prob(actions).sum(dim=1)
-    loss = -(probs * (rewards - rewards.mean())).sum() / episodes_per_update
+    loss = -(probs * (rewards - rewards.mean())).sum() / threads
 
     optimizer.zero_grad()
     loss.backward()
@@ -205,12 +232,12 @@ def main():
     os.makedirs(checkpoint_folder, exist_ok=True)
     start = load_latest(network, optimizer, checkpoint_folder)
 
-    with mp.get_context("spawn").Pool(num_workers) as pool:
-        for update in range(start, start + num_updates):
+    with mp.get_context("spawn").Pool(threads) as pool:
+        for update in range(start, start + episode_groups):
             weights = network.state_dict()
             jobs = [
-                (weights, seed + update * episodes_per_update + i, show_gui and i == 0)
-                for i in range(episodes_per_update)
+                (weights, seed + update * threads + i, show_gui and i == 0)
+                for i in range(threads)
             ]
             steps = [step for episode in pool.map(run_episode, jobs) for step in episode]
 
