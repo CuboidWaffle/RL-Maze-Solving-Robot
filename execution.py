@@ -33,7 +33,7 @@ input_neuron = 3 + history_size * 6
 hidden_layers = 2
 hidden_neurons = 128
 
-checkpoint_folder = "checkpoints/test_rand-seed_128-128_10per20-step" 
+checkpoint_folder = "checkpoints/prod_123-128-128-3" 
 
 
 
