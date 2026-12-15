@@ -66,7 +66,7 @@ hidden_layers = 2
 # amount of neurons in each hidden layer
 hidden_neurons = 128
 
-checkpoint_folder = "checkpoints/prod_rand-seed_128-128_10per20-step"
+checkpoint_folder = "checkpoints/prod_123-128-128-3"
 
 threads = max(1, (os.cpu_count() or 2) - 1)
 episode_groups = 100000
