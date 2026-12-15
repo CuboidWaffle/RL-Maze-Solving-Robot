@@ -194,33 +194,34 @@ class robot:
 
         # list of all positions after each sim step
         pos = []
-
+        # turn robot
         target_rot = [wheel_dist_circ / wheel_circ * rot] * 3 * turn_slip
         pos.extend(move(robot_id=robot_id, instance_id=instance_id, target_angles=target_rot, max_vel=max_wheel_vel))
-
+        # move robot
         target_dir = [(-math.sin(math.radians(angle)) * dir[0] + math.cos(math.radians(angle)) * dir[1]) * 360 * 1000 * move_slip / wheel_circ for angle in wheel_angle]
         pos.extend(move(robot_id=robot_id, instance_id=instance_id, target_angles=target_dir, max_vel=max_wheel_vel))
 
+        #return positions
         return pos
 
-
+    # define function for getting ultrasonic sensor data
     @staticmethod
     def sensors(*, instance_id, robot_id):
+        # get robot direction and position
         pos, rot = pb.getBasePositionAndOrientation(robot_id, physicsClientId=instance_id)
 
+        # for each angle raycast
         values = []
-
         for a in sensor_angle:
-            
             ray_dir = pb.rotateVector(
-                    rot,
-                    [
-                        -math.sin(math.radians(a)),
-                        math.cos(math.radians(a)),
-                        0
-                    ]
+                rot,
+                [
+                    -math.sin(math.radians(a)),
+                    math.cos(math.radians(a)),
+                    0
+                ]
             )
-
+            # get relative rotation
             ray_pos_centre = pb.multiplyTransforms(
                 pos,
                 rot,
@@ -228,32 +229,22 @@ class robot:
                 pb.getQuaternionFromEuler([0, 0, math.radians(a)]),
                 physicsClientId=instance_id
             )[0]
-
+            # get ray starting position
             ray_pos = [ray_pos_centre[i] + ray_dir[i] * sensor_distance_offset for i in range(3)]
-
+            # get ray ending position
             ray_end = [ray_pos[i] + ray_dir[i] * sensor_max_dist for i in range(3)]
-
+            # cast the ray
             r = pb.rayTest(ray_pos, ray_end, physicsClientId=instance_id)[0]
-
+            # get first object ray hit
             hit_obj = r[0]
+            # get percent of ray where hit occured
             hit_f = r[2]
 
+            # if out of range set value to max
             if hit_obj == -1:
                 hit_f = 1
-            
-            dist = hit_f * sensor_max_dist
+            # cast value
+            values.append(hit_f)
 
-            # debug
-            hit_pos = r[3]
-            pb.addUserDebugLine(
-                ray_pos,
-                hit_pos,
-                [0, a/360, 0],
-                lineWidth=3,
-                lifeTime=0,
-                physicsClientId=instance_id
-            )
-
-            values.append(dist/4)
-
+        # return sensor values
         return  values
