@@ -158,7 +158,7 @@ def update_policy(steps):
     losses = [-s["probability"] * (r - baseline) for s, r in zip(steps, rewards)]
     loss = torch.stack(losses).sum()
 
-    # update_policy policy
+    # update policy
     optimizer.zero_grad()
     loss.backward()
     optimizer.step()
