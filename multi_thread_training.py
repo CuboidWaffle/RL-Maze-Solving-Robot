@@ -258,7 +258,7 @@ if __name__ == "__main__":
         layers.append(nn.ReLU())
     layers.append(nn.Linear(hidden_neurons, 3))
     network = nn.Sequential(*layers)
-    optimizer = optim.Adam(network.parameters(), lr=2e-3)
+    optimizer = optim.Adam(network.parameters(), lr=1e-3)
     # find the latest model in folder
     start_point = load_latest(network, optimizer, checkpoint_folder)
 
